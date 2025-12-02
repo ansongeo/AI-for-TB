@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>AI for Tuberculosis Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    /* --- BASIC RESET --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    /* --- LAYOUT HELPERS --- */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    /* --- BLOG HERO SECTION --- */
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    .hero2 {
+      position: relative;
+      min-height: 20vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #002b5b, #005b96);
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      background-image: url("./tb-ai-hero.jpg");
+      /* <-- replace path */
+      background-size: cover;
+      background-position: center;
+      opacity: 0.25;
+      mix-blend-mode: overlay;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .hero-meta {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* --- BLOG SECTION --- */
+    .section {
+      padding: 80px 0;
+      background: #f8f9fa;
+      border-bottom: 1px solid #0a2540;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, #0a2540, #2274e0);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .section-content {
+      font-size: 1.1rem;
+      color: #333;
+      line-height: 1.75;
+    }
+
+    /* --- WORKFLOW SECTION --- */
+    .workflow {
+      padding: 80px 0;
+      background: #eef2f6;
+      text-align: center;
+      border-bottom: 1px solid #d0d0d0;
+    }
+
+    .workflow-title {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, #0a2540, #2274e0);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .workflow-subtext {
+      max-width: 650px;
+      margin: auto;
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      max-width: 1100px;
+      margin: auto;
+      border: 2px solid rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    iframe {
+      width: 100%;
+      height: 450px;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-image"></div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">
+        AI for Tuberculosis: How Deep Learning Is Transforming Detection, Differential Diagnosis, and Drug-Resistance
+        Prediction
+      </h1>
+
+      <p class="hero-subtitle">
+        Exploring the revolutionary impact of artificial intelligence in tuberculosis diagnostics and treatment planning
+      </p>
+
+      <div class="hero-meta">
+        December 2025 • 12 min read
+      </div>
+    </div>
+  </section>
+
+
+  <!-- BLOG SECTION -->
+
+  <section class="section">
+    <div class="container">
+      <div class="section-content">
+        <p>
+          Tuberculosis (TB) remains one of the world's deadliest infectious diseases, with the WHO reporting 1.23
+          million deaths in 2024. Despite decades of progress, early detection and rapid identification of drug
+          resistance are major bottlenecks in global TB control. Chest X-rays (CXR) remain the most accessible screening
+          tool, yet interpretation requires skilled radiologists—resources that are scarce in many high-burden regions.
+          Laboratory drug-resistance testing can take hours to weeks, delaying life-saving treatment.
+        </p>
+        <p>
+          In recent years, artificial intelligence (AI) and deep learning have emerged as powerful tools to address
+          these gaps. Several research groups have explored AI-driven TB diagnosis, disease differentiation, and
+          drug-resistance prediction using medical imaging. Among them, the work by Liang et al. (2023) provides one of
+          the most comprehensive views of how AI can support multiple stages of TB management—from detection to
+          treatment monitoring.
+        </p>
+        <p>
+          This blog summarizes findings across multiple key studies, highlighting how AI is reshaping the TB diagnostic
+          landscape.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">AI for TB Detection: From CXRs to CT Scans</h2>
+      <div class="section-content">
+        <p>
+          One of the core pillars of AI in TB care is <strong>automated detection</strong>. The Liang et al. (2023)
+          review highlights how CNN-based models, especially architectures like ResNet, DenseNet, and VGG, have achieved
+          impressive performance when trained on large CXR datasets. These models excel at identifying hallmark TB
+          features such as nodules, cavity formation, and infiltrates.
+        </p>
+        <p>
+          This trend is supported by earlier work, including:
+        </p>
+        <ul>
+          <li><strong>Rahman et al. (2020)</strong>, who demonstrated that deep learning combined with segmentation (to
+            isolate lung regions) and visualization (Grad-CAM) can significantly improve TB detection accuracy.</li>
+          <li><strong>Ghorakavi (2019)</strong> with TBNet, one of the early end-to-end CNNs tailored for pulmonary TB
+            diagnosis.</li>
+        </ul>
+        <p>
+          Across these studies, a consistent observation emerges: <strong>Proper preprocessing and lung segmentation are
+            crucial for reliable AI performance.</strong> This prevents the model from learning spurious features
+          outside the lung fields.
+        </p>
+        <p>
+          Notably, Liang et al. also emphasize that CT images, though less accessible than CXRs, provide richer
+          structural detail. Some models trained on CT data have shown higher sensitivity in detecting subtle lesions or
+          early-stage disease. For example, <strong>Nijiati et al. (2022)</strong> explored active vs. inactive TB
+          classification using deep learning on CT scans, proving that AI can help clinicians distinguish healed lesions
+          from active pathology—something notoriously difficult in practice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- WORKFLOW DIAGRAM -->
+  <section class="workflow">
+    <div class="container">
+      <h2 class="workflow-title">How AI Detects and Analyzes Tuberculosis: End-to-End Workflow</h2>
+
+      <p class="workflow-subtext">
+        A comprehensive pipeline showing how deep learning models process medical imaging data to deliver accurate TB
+        diagnostics
+      </p>
+
+      <div class="card">
+        <iframe
+          src="https://embed.figma.com/board/7J1Cb33ulPUqgmYnifONLj/Unified-TB-AI-Workflow?node-id=0-1&embed-host=share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">AI for Differential Diagnosis: Distinguishing TB from Other Lung Diseases</h2>
+      <div class="section-content">
+        <p>
+          One of the major real-world challenges is that TB often mimics other conditions such as pneumonia, lung
+          cancer, and nontuberculous mycobacterial lung disease (NTM-LD). Liang et al. (2023) highlight several AI
+          models that go beyond simple TB detection and instead focus on <strong>disease discrimination</strong>.
+        </p>
+        <p>
+          Distinguishing TB from lung cancer is particularly important in high-burden countries, where misdiagnosis can
+          lead to dangerous delays in cancer care. While performance varies across datasets, CNN-based systems have
+          shown promising potential in identifying nuanced radiologic patterns that differentiate these conditions.
+        </p>
+        <p>
+          Rahman et al. (2020) also demonstrated that visualization methods (such as Grad-CAM) allow clinicians to
+          inspect what the model "sees," improving explainability and clinical trust. This is crucial for determining
+          whether a model is correctly identifying a lesion or being misled by noise or artifacts.
+        </p>
+        <p>
+          Although no AI system currently replaces radiologists in differential diagnosis, these studies collectively
+          suggest that AI can serve as a <strong>powerful second reader</strong>—improving confidence, consistency, and
+          efficiency.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Predicting Drug Resistance: A Frontier with Enormous Potential</h2>
+      <div class="section-content">
+        <p>
+          Perhaps the most transformative application discussed by Liang et al. (2023) is AI for predicting drug
+          resistance, particularly resistance to rifampicin and isoniazid—key markers of MDR-TB (multi-drug-resistant
+          TB).
+        </p>
+        <p>
+          While conventional drug susceptibility testing requires laboratory culture or molecular assays, recent
+          research shows that <strong>imaging plus machine learning may offer clues about resistance patterns</strong>.
+          The rationale: drug-resistant TB often manifests as more severe, extensive, or atypical lesions, which skilled
+          AI models may detect.
+        </p>
+        <p>
+          Key supporting work includes:
+        </p>
+        <ul>
+          <li><strong>Karki et al. (2021)</strong>, who evaluated multiple CNN architectures for detecting
+            drug-resistant TB on chest X-rays. Their results showed strong but variable performance depending on
+            training strategy and dataset quality.</li>
+          <li>Liang et al. integrate imaging with clinical metadata and even genetic markers, noting that
+            <strong>multimodal AI holds the highest potential for accurate resistance prediction</strong>.
+          </li>
+        </ul>
+        <p>
+          While imaging alone cannot replace genomic testing, AI-based prediction could provide an early red flag,
+          prompting clinicians to initiate appropriate testing or closer follow-up.
+        </p>
+        <p>
+          This is especially valuable in low-resource settings where MDR testing is slow or unavailable.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Limitations and the Path Ahead</h2>
+      <div class="section-content">
+        <p>
+          Across all papers, several recurring challenges are highlighted:
+        </p>
+        <ul>
+          <li><strong>Dataset limitations:</strong> Most studies rely on single-site, non-diverse datasets, reducing
+            generalizability.</li>
+          <li><strong>Domain shift:</strong> Models trained in one region often perform poorly elsewhere.</li>
+          <li><strong>Black-box behavior:</strong> Despite explainability tools, deep learning still lacks full clinical
+            transparency.</li>
+          <li><strong>Imaging-only limits:</strong> Drug resistance is fundamentally genetic; imaging offers indirect
+            clues at best.</li>
+        </ul>
+        <p>
+          To address these challenges, Liang et al. propose a unified framework combining CXRs, CT scans, genomic data,
+          and clinical information—an approach that could redefine precision TB diagnostics.
+        </p>
+        <p>
+          Looking ahead, the combination of AI-powered detection, differential diagnosis, and drug resistance prediction
+          represents a paradigm shift in TB care. These technologies are not replacing clinicians but rather augmenting
+          their capabilities, providing powerful tools to combat this ancient disease with modern precision. As AI
+          continues to advance, we move closer to the goal of TB elimination, offering hope to millions affected by this
+          preventable and treatable condition.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero2">
+    <div class="hero-bg"></div>
+    <div class="hero-image"></div>
+
+    <div class="hero-content">
+      <h5>
+        This article explores the transformative potential of artificial intelligence in tuberculosis diagnostics. For
+        more information on AI in healthcare, consult with medical AI researchers and healthcare professionals.
+      </h5>
+    </div>
+  </section>
+
+</body>
+
+</html>
